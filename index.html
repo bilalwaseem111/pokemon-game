@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pokémon Battle Arena</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .damage-text {
+      color: yellow;
+      font-weight: bold;
+      font-size: 18px;
+      text-shadow: 1px 1px 2px black;
+    }
+
+    .battlefield {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 30px;
+    }
+
+    .trainer-side {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .sidekick-container img {
+      width: 120px;
+      height: auto;
+      filter: drop-shadow(0 0 8px #ff0);
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="main-heading">Pokémon Battle Arena </h1>
+
+  <div class="scoreboard">
+    <div>Trainer Wins: <span id="trainer-wins">0</span></div>
+    <div>Pokémon Wins: <span id="pokemon-wins">0</span></div>
+  </div>
+
+  <div class="battlefield">
+    <div class="trainer-side">
+      <!-- 🆕 Sidekick Image -->
+      <div class="sidekick-container">
+        <img src="ash.jpg" alt="Sidekick" />
+      </div>
+
+      <div class="character-container">
+        <img src="nee.png" class="character" id="trainer" />
+        <div class="hp-bar" id="trainer-hp-bar">
+          <div class="hp-fill" id="trainer-hp-fill"></div>
+          <span id="trainer-hp-text">100</span>
+        </div>
+        <div class="damage-text" id="trainer-damage"></div>
+      </div>
+      <div class="trainer-buttons">
+        <button onclick="attackPokemon('pokemon1')">Attack Pokémon 1</button>
+        <button onclick="attackPokemon('pokemon2')">Attack Pokémon 2</button>
+        <button onclick="attackPokemon('pokemon3')">Attack Pokémon 3</button>
+      </div>
+    </div>
+
+    <div class="pokemon-side">
+      <div class="pokemon-container">
+        <img src="charmeleon.png" class="character glowing" id="pokemon1" />
+        <div class="hp-bar">
+          <div class="hp-fill" id="pokemon1-hp-fill"></div>
+          <span id="pokemon1-hp-text">100</span>
+        </div>
+        <div class="damage-text" id="pokemon1-damage"></div>
+        <button onclick="attackTrainer('pokemon1')">Pokémon 1 Attacks</button>
+      </div>
+      <div class="pokemon-container">
+        <img src="charizard.avif" class="character glowing" id="pokemon2" />
+        <div class="hp-bar">
+          <div class="hp-fill" id="pokemon2-hp-fill"></div>
+          <span id="pokemon2-hp-text">100</span>
+        </div>
+        <div class="damage-text" id="pokemon2-damage"></div>
+        <button onclick="attackTrainer('pokemon2')">Pokémon 2 Attacks</button>
+      </div>
+      <div class="pokemon-container">
+        <img src="gengar.png" class="character glowing" id="pokemon3" />
+        <div class="hp-bar">
+          <div class="hp-fill" id="pokemon3-hp-fill"></div>
+          <span id="pokemon3-hp-text">100</span>
+        </div>
+        <div class="damage-text" id="pokemon3-damage"></div>
+        <button onclick="attackTrainer('pokemon3')">Pokémon 3 Attacks</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-over" id="game-over">
+    <span id="game-over-text">Game Over!</span>
+    <button onclick="resetGame()">Play Again</button>
+  </div>
+
+  <script>
+    let hp = {
+      trainer: 100,
+      pokemon1: 100,
+      pokemon2: 100,
+      pokemon3: 100
+    };
+
+    let scores = {
+      trainer: 0,
+      pokemon: 0
+    };
+
+    function updateHPBars() {
+      document.getElementById('trainer-hp-fill').style.width = hp.trainer + '%';
+      document.getElementById('pokemon1-hp-fill').style.width = hp.pokemon1 + '%';
+      document.getElementById('pokemon2-hp-fill').style.width = hp.pokemon2 + '%';
+      document.getElementById('pokemon3-hp-fill').style.width = hp.pokemon3 + '%';
+      document.getElementById('trainer-hp-text').textContent = hp.trainer;
+      document.getElementById('pokemon1-hp-text').textContent = hp.pokemon1;
+      document.getElementById('pokemon2-hp-text').textContent = hp.pokemon2;
+      document.getElementById('pokemon3-hp-text').textContent = hp.pokemon3;
+    }
+
+    function showDamage(target, amount) {
+      const el = document.getElementById(`${target}-damage`);
+      el.textContent = `-${amount}`;
+      el.style.opacity = 1;
+      setTimeout(() => el.textContent = '', 1000);
+    }
+
+    function attackPokemon(target) {
+      if (hp[target] <= 0 || hp.trainer <= 0) return;
+
+      const damage = 20;
+      hp[target] = Math.max(hp[target] - damage, 0);
+      showDamage(target, damage);
+      updateHPBars();
+
+      if (hp.pokemon1 === 0 && hp.pokemon2 === 0 && hp.pokemon3 === 0) {
+        scores.trainer++;
+        endGame('Trainer Wins!');
+        return;
+      }
+
+      setTimeout(() => {
+        if (hp[target] > 0) {
+          attackTrainer(target);
+        }
+      }, 1000);
+    }
+
+    function attackTrainer(attacker) {
+      if (hp.trainer <= 0 || hp[attacker] <= 0) return;
+
+      const damage = 19;
+      hp.trainer = Math.max(hp.trainer - damage, 0);
+      showDamage('trainer', damage);
+      updateHPBars();
+
+      if (hp.trainer === 0) {
+        scores.pokemon++;
+        endGame('Trainer Defeated! Pokémon Win!');
+      }
+    }
+
+    function endGame(message) {
+      document.getElementById('game-over').style.display = 'block';
+      document.getElementById('game-over-text').textContent = message;
+      document.getElementById('trainer-wins').textContent = scores.trainer;
+      document.getElementById('pokemon-wins').textContent = scores.pokemon;
+    }
+
+    function resetGame() {
+      hp = {
+        trainer: 100,
+        pokemon1: 100,
+        pokemon2: 100,
+        pokemon3: 100
+      };
+      document.getElementById('game-over').style.display = 'none';
+      updateHPBars();
+    }
+
+    updateHPBars();
+  </script>
+</body>
+</html>

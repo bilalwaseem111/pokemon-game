@@ -1,0 +1,106 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #000000, #1a0033, #000066);
+  color: white;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+.main-heading {
+  font-size: 3.5rem;
+  padding: 20px 0;
+  text-shadow: 0 0 20px #fff200, 0 0 40px #cfe6e5;
+}
+
+.battlefield {
+  display: flex;
+  justify-content: space-around;
+  padding: 30px;
+}
+
+.trainer-side, .pokemon-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.pokemon-side {
+  flex-direction: row;
+  gap: 40px;
+}
+
+.character {
+  width: 160px;
+  height: auto;
+  border-radius: 30px;
+  box-shadow: 0 0 25px white;
+}
+
+.glowing {
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  from { filter: drop-shadow(0 0 10px #ff00ff); }
+  to { filter: drop-shadow(0 0 25px #00ffff); }
+}
+
+.hp-bar {
+  background: #444;
+  border-radius: 15px;
+  width: 160px;
+  height: 25px;
+  overflow: hidden;
+  position: relative;
+  margin: 5px 0;
+}
+
+.hp-fill {
+  background: linear-gradient(to right, #00ff00, #ffff00, #ff0000);
+  height: 100%;
+  width: 100%;
+  transition: width 0.3s ease;
+}
+
+button {
+  background-color: #6600cc;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  margin: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background 0.3s ease;
+  box-shadow: 0 0 15px #0000ff;
+}
+
+button:hover {
+  background-color: #9900ff;
+}
+
+.game-over {
+  display: none;
+  font-size: 2rem;
+  color: red;
+  margin-top: 20px;
+}
+
+.sidekick-container {
+  border-radius: 50%;
+  padding: 8px;
+ 
+  transition: transform 0.3s ease;
+}
+
+
+
+.sidekick-container img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+}
